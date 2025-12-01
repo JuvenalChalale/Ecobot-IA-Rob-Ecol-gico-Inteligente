@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./fontawesome-free-5.15.4-web/css/all.min.css" />
+  <link rel="stylesheet" href="./css/principal.css" />
+  <link rel="icon" href="/img/icon.png" />
+  <title>ECOBOT IA - Relatórios</title>
+
+  <style>
+    /* Mantendo estilo base da página */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    .barra_lateral {
+      width: 220px;
+      background: rgba(13, 73, 239, 0.59);
+      height: 100vh;
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      color: white;
+    }
+    .barra_lateral .image img {
+      width: 120px;
+      border-radius: 10px;
+    }
+    .barra_lateral .image h1 {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    nav#menu {
+      margin-top: 30px;
+      width: 100%;
+    }
+    nav#menu a {
+      display: flex;
+      align-items: center;
+      padding: 15px 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      border-left: 5px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    nav#menu a.active,
+    nav#menu a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-left: 5px solid #0d49ef;
+    }
+    nav#menu i {
+      margin-right: 10px;
+    }
+    section#interface {
+      margin-left: 220px;
+      padding: 20px 30px;
+      min-height: 100vh;
+      background: white;
+    }
+    header#cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    header#cabecalho .btn h1 {
+      font-size: 28px;
+      color: #0d49ef;
+      font-weight: 700;
+    }
+    .notification {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    .status-indicator {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .online {
+      background-color: #4caf50;
+    }
+    .btn-download {
+      background-color: #0d49ef;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: background-color 0.3s;
+    }
+    .btn-download:hover {
+      background-color: #073dbb;
+    }
+    /* Layout relatório: tabela e gráfico lado a lado */
+    #conteudo-relatorio {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    #conteudo-relatorio > div {
+      flex: 1;
+      min-width: 300px;
+      background: #fafafa;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+    }
+    #conteudo-relatorio h2 {
+      margin-top: 0;
+      color: #0d49ef;
+      margin-bottom: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    table thead tr {
+      background-color: #0d49ef;
+      color: white;
+    }
+    table th,
+    table td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    table tbody tr:hover {
+      background-color: #e3e9fc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="barra_lateral" style="background:rgba(13, 73, 239, 0.59);">
+    <div class="image">
+      <img src="img/Robo-Kinderbot-–-Fisher-Price-Toy-Delivery-Aluguel-de-Brinquedos-Ribeirao-Preto-01.webp" alt="ECOBOT IA Logo" />
+      <h1>ECOBOT IA</h1>
+    </div>
+    <nav id="menu">
+      <a href="principal.html"><i class="fa fa-house-user"></i> Painel</a>
+      <a href="geral.html"><i class="fas fa-route"></i> Missões</a>
+      <a href="#" class="active"><i class="fas fa-chart-bar"></i> Relatórios</a>
+      <a href="#"><i class="fas fa-cog"></i> Configurações</a>
+    </nav>
+  </div>
+
+  <section id="interface">
+    <header id="cabecalho">
+      <div class="btn">
+        <h1>Relatórios ECOBOT IA</h1>
+      </div>
+      <div class="notification">
+        <span class="status-indicator online"></span>
+        <span>Online</span>
+        <a href="#"><i class="fa fa-bell"></i><span>3</span></a>
+        <a href="#"><i class="fas fa-question-circle"></i> Ajuda</a>
+      </div>
+    </header>
+
+    <button class="btn-download" onclick="gerarPDF()">Baixar Relatório PDF</button>
+
+    <div id="conteudo-relatorio">
+      <div>
+        <h2>Histórico de Missões</h2>
+        <table id="historico-missoes">
+          <thead>
+            <tr>
+              <th>Missão</th>
+              <th>Data</th>
+              <th>Resíduos Coletados</th>
+              <th>Área Varrida (m)</th>
+              <th>Duração</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Cazenga 1</td><td>22/08/2025</td><td>9</td><td>2</td><td>12min</td></tr>
+            <tr><td>Missão 2</td><td>11/06/2025</td><td>4</td><td>4</td><td>3min</td></tr>
+            <tr><td>Missão 3</td><td>11/06/2025</td><td>1</td><td>2</td><td>2h 45m</td></tr>
+            <tr><td>Missão 4</td><td>10/06/2025</td><td>6</td><td>1</td><td>2h 20m</td></tr>
+            <tr><td>Missão 5</td><td>07/05/2025</td><td>8</td><td>3</td><td>2h 15m</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h2>Distribuição de Resíduos Coletados</h2>
+        <div id="columnchart_values" style="width:100%; height:300px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    google.charts.load("current", { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(drawChart);
+
+    function drawChart() {
+      var data = google.visualization.arrayToDataTable([
+        ["Elemento", "Quantidade", { role: "style" }],
+        ["Saco", 4, "#FF5722"],
+        ["Bidão", 5, "#4CAF50"],
+        ["Tubo PVC", 0, "#607D8B"],
+        ["Outros", 0, "#9E9E9E"]
+      ]);
+      var view = new google.visualization.DataView(data);
+      view.setColumns([0, 1, {
+        calc: "stringify",
+        sourceColumn: 1,
+        type: "string",
+        role: "annotation"
+      }, 2]);
+      var options = {
+        title: "Distribuição de Resíduos Coletados",
+        width: "100%",
+        height: 300,
+        bar: { groupWidth: "70%" },
+        legend: { position: "none" },
+      };
+      var chart = new google.visualization.ColumnChart(document.getElementById("columnchart_values"));
+      chart.draw(view, options);
+    }
+
+    async function gerarPDF() {
+      // Gerar PDF simples com texto da tabela e gráfico (imagem do gráfico não será incluída neste exemplo simples)
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFontSize(18);
+      doc.text("Relatório ECOBOT IA", 14, 22);
+
+      doc.setFontSize(12);
+      doc.text("Histórico de Missões:", 14, 40);
+
+      const rows = [];
+      const tabela = document.querySelector("#historico-missoes tbody");
+      tabela.querySelectorAll("tr").forEach(tr => {
+        const rowData = [];
+        tr.querySelectorAll("td").forEach(td => {
+          rowData.push(td.innerText);
+        });
+        rows.push(rowData);
+      });
+
+      doc.autoTable({
+        startY: 45,
+        head: [["Missão", "Data", "Resíduos Coletados", "Área Varrida (m)", "Duração"]],
+        body: rows,
+        theme: 'grid',
+        headStyles: { fillColor: [13, 73, 239] },
+        styles: { fontSize: 9 },
+      });
+
+      doc.text("Distribuição de Resíduos Coletados (Gráfico no site)", 14, doc.lastAutoTable.finalY + 15);
+
+      doc.save("relatorio-ecobot.pdf");
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+</body>
+</html>

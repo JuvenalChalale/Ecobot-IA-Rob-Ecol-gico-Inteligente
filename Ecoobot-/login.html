@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./fontawesome-free-5.15.4-web/css/all.min.css">
+    <link rel="stylesheet" href="./css/login.css">
+    <title>Login - ECOBOT IA</title>
+</head>
+<body>
+    <div class="principal">
+        <div class="fundo">
+            <div class="img">
+                <img src="img/Robo-Kinderbot-–-Fisher-Price-Toy-Delivery-Aluguel-de-Brinquedos-Ribeirao-Preto-01.webp" alt="Ecobot IA">
+            </div>
+            <div class="form">
+                <form id="loginForm">
+                    <div class="field">
+                        <i class="fa fa-user"></i>
+                        <input type="text" name="usuario" id="usuario" placeholder="User Name" required>
+                    </div>
+                    <div class="field">
+                        <i class="fa fa-lock"></i>
+                        <input type="password" name="senha" id="senha" placeholder="Password" required>
+                        <img src="./_PNG/eye.png" alt="eye">
+                    </div>
+                    <input class="btn" id="bt" type="submit" value="Entrar" />
+                </form>
+                <p id="mensagem" style="color:red; margin-top:10px;"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById("usuario").value;
+            const senha = document.getElementById("senha").value;
+
+            try {
+                const response = await fetch("http://localhost:3000/api/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ usuario, senha })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Redirecionar para a página principal após login
+                    window.location.href = "principal.html";
+                } else {
+                    document.getElementById("mensagem").innerText = result.message || "Usuário ou senha incorretos.";
+                }
+            } catch (err) {
+                console.error(err);
+                document.getElementById("mensagem").innerText = "Erro ao conectar ao servidor.";
+            }
+        });
+    </script>
+</body>
+</html>

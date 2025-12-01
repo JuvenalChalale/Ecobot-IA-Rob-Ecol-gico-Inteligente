@@ -1,0 +1,223 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./fontawesome-free-5.15.4-web/css/all.min.css">
+    <link rel="stylesheet" href="./css/principal.css"> 
+    <link rel="icon" href="/img/icon.png">   
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <title>ECOBOT IA - Monitorização</title>
+    <style>
+
+         /* Mantendo estilo base da página */ 
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #333;
+    }
+    .barra_lateral {
+      width: 220px;
+      background: rgba(13, 73, 239, 0.59);
+      height: 100vh;
+      position: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      color: white;
+    }
+    .barra_lateral .image img {
+      width: 120px;
+      border-radius: 10px;
+    }
+    .barra_lateral .image h1 {
+      margin-top: 10px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .media-row {
+        display: flex;
+        gap: 20px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .video-container, .map-container {
+        flex: 1;
+        min-width: 300px;
+        max-width: 48%;
+        height: 300px;
+        border-radius: 8px;
+    }
+
+    .video-container {
+        background: #000;
+        padding: 10px;
+    }
+
+    .video-container img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    .map-container {
+        background: #f0f0f0;
+        padding: 10px;
+        position: relative;
+    }
+
+    #map {
+        height: 100%;
+        width: 100%;
+        border-radius: 5px;
+    }
+
+    .status-indicator {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+    }
+
+    .online {
+        background-color: #4CAF50;
+    }
+
+    .offline {
+        background-color: #F44336;
+    }
+    </style>
+</head>
+<body>
+
+<div class="barra_lateral" style="background:rgba(13, 73, 239, 0.59);">
+    <div class="image">
+        <img src="img/Robo-Kinderbot-–-Fisher-Price-Toy-Delivery-Aluguel-de-Brinquedos-Ribeirao-Preto-01.webp" alt="ECOBOT IA Logo">
+        <h1>ECOBOT IA</h1>
+    </div>
+    <nav id="menu">
+        <a href="principal.html" class="active"><i class="fa fa-house-user"></i> Painel</a>
+        <a href="geral.html"> <i class="fas fa-route"></i> Missões</a>
+        <a href="relatorio.html"> <i class="fas fa-chart-bar"></i>  Relatórios</a>
+        <a href=""> <i class="fas fa-cog"></i> Configurações</a>
+    </nav>
+</div>
+
+<section id="interface">
+    <header id="cabecalho">
+        <div class="btn">  
+            <h1>Monitorização ECOBOT IA</h1> 
+        </div>
+        <div class="notification">
+            <span class="status-indicator online"></span>
+            <span>Online</span>
+            <a href="#"><i class="fa fa-bell"></i><span>3</span></a>
+            <a href="#"><i class="fas fa-question-circle"></i> Ajuda</a>
+        </div>
+    </header>
+    <div id="banner">
+        <div class="geral">
+            <h1>Estado Atual</h1>
+            <div class="first_box">
+                <div class="box">
+                    <h4>Resíduos Coletados</h4>
+                    <p><i class="fas fa-trash"></i> 9</p>
+                </div>
+                <div class="box">
+                    <h4>Área Varrida</h4>
+                    <p><i class="fas fa-map-marked-alt"></i> 3m</p>
+                </div>
+                <div class="box">
+                    <h4>Bateria</h4>
+                    <p><i class="fas fa-battery-three-quarters"></i>70%</p>
+                </div>
+                <div class="box">
+                    <h4>Tempo de Operação</h4>
+                    <p><i class="fas fa-clock"></i>12min</p>
+                </div>
+            </div>
+
+            <div class="second_box">
+                <div class="boxes">
+                    <h2><i class="fas fa-video"></i> Transmissão ao Vivo & Localização</h2>
+                    <div class="media-row">
+                        <div class="video-container">
+                            <img id="live-feed" src="http://192.168.103.237/stream" alt="Live Feed">
+                        </div>
+                        <div class="map-container">
+                            <div id="map"></div>
+                        </div>
+                    </div>
+
+                    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+                    <script type="text/javascript">
+                      google.charts.load("current", {packages:['corechart']});
+                      google.charts.setOnLoadCallback(drawChart);
+                      function drawChart() {
+                        var data = google.visualization.arrayToDataTable([
+                          ["Elemento", "Quantidade", { role: "style"} ],
+                          ["Saco", 4, "#FF5722"],
+                          ["Bidão", 5, "#4CAF50"],
+                          ["Tubo PVC", 0, "#607D8B"],
+                          ["Outros", 0, "#9E9E9E"]
+                        ]);
+                        var view = new google.visualization.DataView(data);
+                        view.setColumns([0, 1, {
+                          calc: "stringify",
+                          sourceColumn: 1,
+                          type: "string",
+                          role: "annotation"
+                        }, 2]);
+                        var options = {
+                          title: "Distribuição de Resíduos Coletados",
+                          width: 900,
+                          height: 400,
+                          bar: {groupWidth: "95%"},
+                          legend: { position: "none" },
+                        };
+                        var chart = new google.visualization.ColumnChart(document.getElementById("columnchart_values"));
+                        chart.draw(view, options);
+                      }
+                    </script>
+                    <div id="columnchart_values" style="width: 900px; height: 300px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+const liveFeed = document.getElementById("live-feed");
+const boxes = document.querySelectorAll(".box p");
+let map = L.map('map').setView([-8.839, 13.289], 15);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+let marker = L.marker([-8.839, 13.289]).addTo(map);
+
+async function atualizarDados() {
+    const res = await fetch("http://localhost:3000/api/estado");
+    const data = await res.json();
+
+    boxes[0].innerHTML = `<i class="fas fa-trash"></i> ${data.residuos}`;
+    boxes[1].innerHTML = `<i class="fas fa-map-marked-alt"></i> ${data.area} m`;
+    boxes[2].innerHTML = `<i class="fas fa-battery-three-quarters"></i> ${data.bateria}%`;
+    boxes[3].innerHTML = `<i class="fas fa-clock"></i> ${data.tempo}`;
+
+    liveFeed.src = data.videoURL;
+    marker.setLatLng([data.latitude, data.longitude]);
+    map.setView([data.latitude, data.longitude]);
+}
+
+setInterval(atualizarDados, 3000);
+atualizarDados();
+</script>
+
+</body>
+</html>
